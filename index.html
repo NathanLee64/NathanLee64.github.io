@@ -94,6 +94,29 @@
     .project-card:last-child:nth-child(even), .project-card:nth-last-child(2):nth-child(odd) { border-bottom: 0; padding-bottom: 0; }
     .project-card .tag-list { margin: auto 0 0; padding-top: 4px; }
     .project-card .project-links { margin-top: 12px; }
+    .entry > .text-link { margin-top: 10px; }
+    @media (min-width: 651px) {
+      /* Keep technology lists aligned when the adjacent card has project links. */
+      .project-card:not(:has(.project-links))::after {
+        content: "";
+        display: block;
+        height: 1.551rem;
+        margin-top: 12px;
+      }
+      @supports (grid-template-rows: subgrid) {
+        .project-card {
+          display: grid;
+          grid-template-rows: subgrid;
+          grid-row: span 3;
+          align-items: start;
+          row-gap: 0;
+        }
+        .project-card .project-content { grid-row: 1; }
+        .project-card .tag-list { grid-row: 2; margin: 0; padding-top: 4px; }
+        .project-card .project-links { grid-row: 3; }
+        .project-card:not(:has(.project-links))::after { display: none; }
+      }
+    }
     .skills-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 28px; }
     .skill-card { border-left: 1px solid var(--line); padding-left: 18px; }
     .skill-card h3 { font-size: 1.08rem; margin-bottom: 10px; }
@@ -199,49 +222,61 @@
         </div>
         <div class="project-grid">
           <article class="project-card">
+            <div class="project-content">
             <div class="project-meta">Hackathon · September 2026</div>
             <h3>For the King!</h3>
             <p>A top-down 2D survival action game created by a three-person team during the 24-hour hackUMBC 2026 hackathon. Players control a king and fight waves of enemies while surviving for a set amount of time.</p>
             <p><strong>My role:</strong> Gameplay programming and UI development. I worked on enemy spawning, animations, automatic sword attacks, knockback, player death mechanics and the main room. I used vector math to implement attacks based on enemy distance and angle.</p>
+            </div>
             <ul class="tag-list" aria-label="Technologies"><li>Godot 4</li><li>GDScript</li><li>Git</li><li>GitHub</li><li>Aseprite (team)</li></ul>
             <div class="project-links"><a class="text-link" href="https://github.com/NathanLee64/for-the-king">Repository <svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4.5 4.5 0 0 0 6.4 0l3.1-3.1a4.5 4.5 0 0 0-6.4-6.4l-1.8 1.8"/><path d="M14 11a4.5 4.5 0 0 0-6.4 0l-3.1 3.1a4.5 4.5 0 0 0 6.4 6.4l1.8-1.8"/></svg></a><a class="text-link" href="https://devpost.com/software/for-the-king">Devpost <svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4.5 4.5 0 0 0 6.4 0l3.1-3.1a4.5 4.5 0 0 0-6.4-6.4l-1.8 1.8"/><path d="M14 11a4.5 4.5 0 0 0-6.4 0l-3.1 3.1a4.5 4.5 0 0 0 6.4 6.4l1.8-1.8"/></svg></a></div>
           </article>
           <article class="project-card">
+            <div class="project-content">
             <div class="project-meta">Published mod · Oct 2025–Present</div>
             <h3>ReMonitor — Minecraft Mod</h3>
             <p>A client-side Fabric mod for Minecraft: Java Edition that helps multi-monitor users. It automatically opens the game on its previously used monitor and restores fullscreen preferences without requiring manual window placement.</p>
             <p><strong>My role:</strong> I developed and published the mod in Java, implementing display and fullscreen state persistence so that Minecraft can restore the player's preferred setup at launch.</p>
             <p><strong>Impact:</strong> Over 7,400 downloads on Modrinth as of December 2026.</p>
+            </div>
             <ul class="tag-list" aria-label="Technologies"><li>Java</li><li>Fabric</li><li>Git</li><li>GitHub</li></ul>
             <div class="project-links"><a class="text-link" href="https://modrinth.com/mod/remonitor">Modrinth <svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4.5 4.5 0 0 0 6.4 0l3.1-3.1a4.5 4.5 0 0 0-6.4-6.4l-1.8 1.8"/><path d="M14 11a4.5 4.5 0 0 0-6.4 0l-3.1 3.1a4.5 4.5 0 0 0 6.4 6.4l1.8-1.8"/></svg></a><a class="text-link" href="https://github.com/LeeByteCode/remonitor">Repository <svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4.5 4.5 0 0 0 6.4 0l3.1-3.1a4.5 4.5 0 0 0-6.4-6.4l-1.8 1.8"/><path d="M14 11a4.5 4.5 0 0 0-6.4 0l-3.1 3.1a4.5 4.5 0 0 0 6.4 6.4l1.8-1.8"/></svg></a></div>
           </article>
           <article class="project-card">
+            <div class="project-content">
             <div class="project-meta">Personal project · Jun–Aug 2026</div>
             <h3>TurtleGame</h3>
             <p>A browser-playable 3D Godot game and mobile app that lets players write JavaScript to control in-game objects.</p>
             <p><strong>My role:</strong> I integrated JavaScript input with Godot’s web runtime to drive movement, physics and events, and implemented safeguards against infinite loops in player-written scripts.</p>
+            </div>
             <ul class="tag-list" aria-label="Technologies"><li>Godot</li><li>GDScript</li><li>JavaScript</li><li>HTML5</li></ul>
             <div class="project-links"><a class="text-link" href="https://www.leebyte.net/turtle/">Play browser demo <svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 11 7-11 7z"/></svg></a></div>
           </article>
           <article class="project-card">
+            <div class="project-content">
             <div class="project-meta">Personal project · Jan–Mar 2026</div>
             <h3>Cross-platform game &amp; app launcher</h3>
             <p>A Rust application for organizing, downloading and launching games and apps across platforms, with automated updates and file-integrity checks.</p>
             <p><strong>My role:</strong> I implemented update checks, SHA-1 and SHA-256 hash verification, file-size validation and authenticated launches. I also added relocatable configurations and persistent custom app entries and icons.</p>
+            </div>
             <ul class="tag-list" aria-label="Technologies"><li>Rust</li><li>File integrity</li><li>Cross-platform development</li></ul>
           </article>
           <article class="project-card">
+            <div class="project-content">
             <div class="project-meta">Personal project · Jan–May 2026</div>
             <h3>3D desktop game framework</h3>
             <p>A Godot framework for prototyping core 3D gameplay systems.</p>
             <p><strong>My role:</strong> I implemented player movement, collision detection, world interaction and basic AI behaviors in GDScript, while using Git and GitHub to manage iterative changes.</p>
+            </div>
             <ul class="tag-list" aria-label="Technologies"><li>Godot</li><li>GDScript</li><li>Git</li></ul>
           </article>
           <article class="project-card">
+            <div class="project-content">
             <div class="project-meta">Developer tooling · Public repository</div>
             <h3>React Native template</h3>
             <p>A reusable React Native and Expo template designed for cross-platform application development on Replit.</p>
             <p><strong>My role:</strong> I created and documented the template so developers can start a native app project with Expo and choose between web, Android and iOS development workflows.</p>
+            </div>
             <ul class="tag-list" aria-label="Technologies"><li>JavaScript</li><li>React Native</li><li>Expo</li><li>Replit</li></ul>
             <div class="project-links"><a class="text-link" href="https://github.com/NathanLee64/ReactNative">Repository <svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4.5 4.5 0 0 0 6.4 0l3.1-3.1a4.5 4.5 0 0 0-6.4-6.4l-1.8 1.8"/><path d="M14 11a4.5 4.5 0 0 0-6.4 0l-3.1 3.1a4.5 4.5 0 0 0 6.4 6.4l1.8-1.8"/></svg></a></div>
           </article>
@@ -271,6 +306,7 @@
               <h4>Webmaster · Mid-Atlantic CIO Forum</h4>
               <span class="date">2024–Present</span>
               <p>Maintain website content using WordPress and HTML, administer the web server, and coordinate with organizational leadership to publish events and member resources.</p>
+              <a class="text-link" href="https://midatlanticcioforum.org/">Visit organization website <svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4.5 4.5 0 0 0 6.4 0l3.1-3.1a4.5 4.5 0 0 0-6.4-6.4l-1.8 1.8"/><path d="M14 11a4.5 4.5 0 0 0-6.4 0l-3.1 3.1a4.5 4.5 0 0 0 6.4 6.4l1.8-1.8"/></svg></a>
             </div>
             <div class="entry">
               <h4>Consulting &amp; Technology Intern · Mind Over Machines</h4>
@@ -288,6 +324,7 @@
             <div class="entry">
               <h4>Foundational C# with Microsoft Certification</h4>
               <span class="date">Issued January 2024</span>
+              <a class="text-link" href="https://www.freecodecamp.org/certification/nathanl/foundational-c-sharp-with-microsoft">View certification <svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4.5 4.5 0 0 0 6.4 0l3.1-3.1a4.5 4.5 0 0 0-6.4-6.4l-1.8 1.8"/><path d="M14 11a4.5 4.5 0 0 0-6.4 0l-3.1 3.1a4.5 4.5 0 0 0 6.4 6.4l1.8-1.8"/></svg></a>
             </div>
             <div class="entry">
               <h4>Relevant coursework</h4>
